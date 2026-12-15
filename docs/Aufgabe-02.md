@@ -27,13 +27,7 @@ Begründung: Alles in `<dependencies>` im Parent erben alle Module. Der eureka-s
 
 `./mvnw clean verify` im Parent: Parent und alle 4 Module melden SUCCESS.
 
-```
-bugtracker ............ SUCCESS
-eureka-server ......... SUCCESS
-UserManagement3 ....... SUCCESS
-TicketManagement3 ..... SUCCESS
-ApplicationCatalog3 ... SUCCESS
-```
+![1797345136338](image/Aufgabe-02/1797345136338.png)
 
 Die Versionen sind gleich geblieben (h2 2.3.232, eureka-client 4.1.3, spring-cloud-commons 4.1.4).
 
@@ -46,12 +40,4 @@ Die Versionen sind gleich geblieben (h2 2.3.232, eureka-client 4.1.3, spring-clo
 - Ohne `-am` wird nur TicketManagement3 gebaut. Die anderen Module müssen dann schon im lokalen Repository (`~/.m2`) liegen.
 - Das Ergebnis ohne `-am`: Der Build klappt trotzdem. TicketManagement3 braucht heute nur den Parent, und den findet Maven über `../pom.xml`. Sobald ein Modul von einem anderen Modul abhängt, ist `-am` nötig.
 
-## Commit
-
-`build: einheitlicher Parent, eureka-server als Modul`
-
-## Screenshots
-
-- Reactor Summary von `./mvnw clean verify` (alle Module SUCCESS)
-- Ausgabe von `./mvnw -pl TicketManagement3 -am clean package`
-- `git log` mit dem Commit
+![1797345286162](image/Aufgabe-02/1797345286162.png)
